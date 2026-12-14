@@ -1,0 +1,198 @@
+PROGRAM SeleksiKelasSiswa
+
+KAMUS
+    ulang, validJumlah, validInput, validJawab, batal : boolean
+    jumlahSiswa, jmlAkselerasi, jmlUnggul, jmlReguler, i : integer
+    totalNilaiKelas, nilaiTertinggi, nilaiRapor, iq, nilaiTes, rataSiswa, rataKelas : real
+    jawab, nama, siswaTertinggi, listAkselerasi, listUnggul, listReguler : string
+    karakter : character
+
+ALGORITMA
+    ulang <- true
+
+    WHILE (ulang = true) DO
+        totalNilaiKelas <- 0
+        nilaiTertinggi <- 0
+        siswaTertinggi <- ""
+        batal <- false
+
+        listAkselerasi <- ""
+        listUnggul <- ""
+        listReguler <- ""
+
+        jmlAkselerasi <- 0
+        jmlUnggul <- 0
+        jmlReguler <- 0
+
+        OUTPUT("=== HASIL SELEKSI KELAS SISWA ===")
+
+        // 1. Input dan validasi jumlah siswa
+        validJumlah <- false
+        WHILE (validJumlah = false) DO
+            OUTPUT("Masukkan jumlah siswa: ")
+            INPUT(jumlahSiswa)
+
+            IF (jumlahSiswa <= 0) THEN
+                OUTPUT("Jumlah siswa harus lebih dari 0.")
+            ELSE
+                validJumlah <- true
+            ENDIF
+        ENDWHILE
+
+        // 2. Perulangan untuk input data setiap siswa
+        FOR i <- 1 TO jumlahSiswa DO
+            OUTPUT("--- Data Siswa ke-", i, " ---")
+            OUTPUT("Nama (1 kata): ")
+            INPUT(nama)
+
+            // Validasi Nama: Harus huruf semua
+            FOR EACH karakter IN nama DO
+                IF (karakter BUKAN HURUF) THEN
+                    batal <- true
+                    BREAK
+                ENDIF
+            ENDFOR
+
+            IF (batal = true) THEN
+                OUTPUT("[WARNING] Kesalahan input: Nama hanya boleh berisi huruf! Proses dihentikan.")
+                BREAK
+            ENDIF
+
+            // Validasi Nilai Rapor
+            validInput <- false
+            WHILE (validInput = false) DO
+                OUTPUT("Nilai Rapor: ")
+                INPUT(nilaiRapor)
+
+                IF (nilaiRapor < 0) THEN
+                    OUTPUT("[WARNING] Kesalahan input: Nilai rapor tidak boleh di bawah 0! Proses dihentikan.")
+                    batal <- true
+                    BREAK
+                ELSE IF (nilaiRapor > 100) THEN
+                    OUTPUT("Nilai rapor maksimal 100. Silakan masukkan ulang.")
+                ELSE
+                    validInput <- true
+                ENDIF
+            ENDWHILE
+
+            IF (batal = true) THEN
+                BREAK
+            ENDIF
+
+            // Validasi Skor IQ
+            validInput <- false
+            WHILE (validInput = false) DO
+                OUTPUT("Skor IQ: ")
+                INPUT(iq)
+
+                IF (iq < 0) THEN
+                    OUTPUT("[WARNING] Kesalahan input: Skor IQ tidak boleh di bawah 0! Proses dihentikan.")
+                    batal <- true
+                    BREAK
+                ELSE IF (iq = 0 OR iq > 300) THEN
+                    OUTPUT("Skor IQ harus berada di antara 1 sampai 300. Silakan masukkan ulang.")
+                ELSE
+                    validInput <- true
+                ENDIF
+            ENDWHILE
+
+            IF (batal = true) THEN
+                BREAK
+            ENDIF
+
+            // Validasi Nilai Tes
+            validInput <- false
+            WHILE (validInput = false) DO
+                OUTPUT("Nilai Tes: ")
+                INPUT(nilaiTes)
+
+                IF (nilaiTes < 0) THEN
+                    OUTPUT("[WARNING] Kesalahan input: Nilai tes tidak boleh di bawah 0! Proses dihentikan.")
+                    batal <- true
+                    BREAK
+                ELSE IF (nilaiTes > 100) THEN
+                    OUTPUT("Nilai tes maksimal 100. Silakan masukkan ulang.")
+                ELSE
+                    validInput <- true
+                ENDIF
+            ENDWHILE
+
+            IF (batal = true) THEN
+                BREAK
+            ENDIF
+
+            // Menghitung rata-rata gabungan siswa dan akumulasi kelas
+            rataSiswa <- (nilaiRapor + nilaiTes) / 2.0
+            totalNilaiKelas <- totalNilaiKelas + rataSiswa
+
+            // Mencatat siswa dengan nilai rata-rata tertinggi
+            IF (i = 1 OR rataSiswa > nilaiTertinggi) THEN
+                nilaiTertinggi <- rataSiswa
+                siswaTertinggi <- nama
+            ENDIF
+
+            // Pembagian kriteria kelulusan
+            IF (rataSiswa >= 90 AND iq >= 130) THEN
+                listAkselerasi <- listAkselerasi + "   - " + nama + "\n"
+                jmlAkselerasi <- jmlAkselerasi + 1
+            ELSE IF (rataSiswa >= 80 AND iq >= 115) THEN
+                listUnggul <- listUnggul + "   - " + nama + "\n"
+                jmlUnggul <- jmlUnggul + 1
+            ELSE
+                listReguler <- listReguler + "   - " + nama + "\n"
+                jmlReguler <- jmlReguler + 1
+            ENDIF
+        ENDFOR
+
+        // 3 & 4. Menghitung rata-rata kelas dan menampilkan output jika tidak batal
+        IF (batal = false) THEN
+            rataKelas <- totalNilaiKelas / jumlahSiswa
+
+            OUTPUT("==========================================")
+            OUTPUT("       HASIL KELULUSAN SELEKSI KELAS      ")
+            OUTPUT("==========================================")
+            OUTPUT("Rata-rata Nilai Kelas : ", rataKelas)
+            OUTPUT("Nilai tertinggi       : ", nilaiTertinggi, " (", siswaTertinggi, ")")
+
+            OUTPUT("1. Kriteria Akselerasi (", jmlAkselerasi, " siswa):")
+            IF (jmlAkselerasi = 0) THEN
+                OUTPUT("   (Tidak ada siswa)")
+            ELSE
+                OUTPUT(listAkselerasi)
+            ENDIF
+
+            OUTPUT("2. Kriteria Unggul (", jmlUnggul, " siswa):")
+            IF (jmlUnggul = 0) THEN
+                OUTPUT("   (Tidak ada siswa)")
+            ELSE
+                OUTPUT(listUnggul)
+            ENDIF
+
+            OUTPUT("3. Kriteria Reguler (", jmlReguler, " siswa):")
+            IF (jmlReguler = 0) THEN
+                OUTPUT("   (Tidak ada siswa)")
+            ELSE
+                OUTPUT(listReguler)
+            ENDIF
+        ENDIF
+
+        // 5. Konfirmasi mengulang program
+        validJawab <- false
+        WHILE (validJawab = false) DO
+            OUTPUT("Hitung data kelas lagi? (y/n): ")
+            INPUT(jawab)
+
+            IF (jawab = "y" OR jawab = "Y") THEN
+                ulang <- true
+                validJawab <- true
+            ELSE IF (jawab = "n" OR jawab = "N") THEN
+                ulang <- false
+                validJawab <- true
+            ELSE
+                OUTPUT("Input tidak valid, masukkan y atau n.")
+            ENDIF
+        ENDWHILE
+    ENDWHILE
+
+    OUTPUT("Selesai.")
+ENDPROGRAM
