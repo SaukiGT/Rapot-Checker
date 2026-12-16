@@ -81,7 +81,7 @@ func main() {
 					batal = true
 					break
 				} else if nilaiRapor > 100 {
-					fmt.Println("Nilai rapor maksimal 100. Silakan masukkan ulang.")
+					fmt.Println("Nilai rapor maksimal 100. Silahkan masukkan ulang.")
 				} else {
 					validInput = true
 				}
@@ -96,16 +96,16 @@ func main() {
 				fmt.Print("Skor IQ      : ")
 				scanner.Scan()
 				if _, err := fmt.Sscan(scanner.Text(), &iq); err != nil {
-					fmt.Println("Input harus berupa angka. Silakan masukkan ulang.")
+					fmt.Println("Input harus berupa angka. Silahkan masukkan ulang.")
 					continue
 				}
 
 				if iq < 0 {
-					fmt.Println("[WARNING] Kesalahan input: Skor IQ tidak boleh di bawah 0! Proses dihentikan.")
+					fmt.Println(" Kesalahan input: Skor IQ tidak boleh di bawah 0, Proses dihentikan.")
 					batal = true
 					break
 				} else if iq == 0 || iq > 300 {
-					fmt.Println("Skor IQ harus berada di antara 1 sampai 300. Silakan masukkan ulang.")
+					fmt.Println("Skor IQ harus berada di antara 1 sampai 300, Silakan masukkan ulang.")
 				} else {
 					validInput = true
 				}
@@ -120,12 +120,12 @@ func main() {
 				fmt.Print("Nilai Tes    : ")
 				scanner.Scan()
 				if _, err := fmt.Sscan(scanner.Text(), &nilaiTes); err != nil {
-					fmt.Println("Input harus berupa angka. Silakan masukkan ulang.")
+					fmt.Println("Input harus berupa angka, Silakan masukkan ulang.")
 					continue
 				}
 
 				if nilaiTes < 0 {
-					fmt.Println("[WARNING] Kesalahan input: Nilai tes tidak boleh di bawah 0! Proses dihentikan.")
+					fmt.Println("Kesalahan input: Nilai tes tidak boleh di bawah 0, Proses dihentikan.")
 					batal = true
 					break
 				} else if nilaiTes > 100 {
