@@ -17,14 +17,12 @@ func main() {
 		var totalNilaiKelas float64
 		var nilaiTertinggi float64
 		var siswaTertinggi string
-		var batal bool = false // Penanda jika terjadi kesalahan input yang memicu break
+		var batal bool = false 
 
-		// Variabel string untuk menampung daftar nama siswa
 		var listAkselerasi string
 		var listUnggul string
 		var listReguler string
 
-		// Variabel int untuk menghitung jumlah siswa di tiap kriteria
 		var jmlAkselerasi, jmlUnggul, jmlReguler int
 
 		fmt.Println("=== HASIL SELEKSI KELAS SISWA ===")
@@ -54,7 +52,6 @@ func main() {
 			scanner.Scan()
 			nama = scanner.Text()
 
-			// Validasi Nama: Mengizinkan huruf dan spasi, minimal 1 huruf
 			adaHuruf := false
 			for _, karakter := range nama {
 				if unicode.IsLetter(karakter) {
@@ -65,11 +62,11 @@ func main() {
 				}
 			}
 			if batal || !adaHuruf {
-				fmt.Println("[WARNING] Kesalahan input: Nama hanya boleh berisi huruf dan spasi! Proses dihentikan.")
+				fmt.Println("Kesalahan input: Nama hanya boleh berisi huruf dan spasi, Proses dihentikan.")
 				break
 			}
 
-			// Validasi Nilai Rapor
+			// validasi nilai rapor
 			validInput = false
 			for !validInput {
 				fmt.Print("Nilai Rapor  : ")
@@ -80,7 +77,7 @@ func main() {
 				}
 
 				if nilaiRapor < 0 {
-					fmt.Println("[WARNING] Kesalahan input: Nilai rapor tidak boleh di bawah 0! Proses dihentikan.")
+					fmt.Println("Kesalahan input: Nilai rapor tidak boleh di bawah 0, Proses dihentikan.")
 					batal = true
 					break
 				} else if nilaiRapor > 100 {
@@ -93,7 +90,7 @@ func main() {
 				break
 			}
 
-			// Validasi Skor IQ
+			// validasi skor IQ
 			validInput = false
 			for !validInput {
 				fmt.Print("Skor IQ      : ")
@@ -117,7 +114,7 @@ func main() {
 				break
 			}
 
-			// Validasi Nilai Tes
+			// validasi nilai tes
 			validInput = false
 			for !validInput {
 				fmt.Print("Nilai Tes    : ")
@@ -141,13 +138,13 @@ func main() {
 				break
 			}
 
-			// Menghitung rata-rata gabungan (Rapor + Tes)
+			// rata-rata gabungan (rapor + tes)
 			rataSiswa := (nilaiRapor + nilaiTes) / 2.0
 
-			// Akumulasi untuk rata-rata kelas
+			// total untuk rata-rata kelas
 			totalNilaiKelas += rataSiswa
 
-			// Mencatat siswa dengan rata-rata tertinggi (termasuk jika nilai kembar)
+			// mencatat siswa dengan rata-rata tertinggi
 			if i == 1 || rataSiswa > nilaiTertinggi {
 				nilaiTertinggi = rataSiswa
 				siswaTertinggi = nama
@@ -155,7 +152,7 @@ func main() {
 				siswaTertinggi += ", " + nama
 			}
 
-			// Pembagian kriteria kelulusan dengan pemisah koma
+			// pembagian kriteria kelulusan 
 			if rataSiswa >= 90 && iq >= 130 {
 				if listAkselerasi == "" {
 					listAkselerasi = nama
@@ -180,15 +177,15 @@ func main() {
 			}
 		}
 
-		// Hanya tampilkan hasil akhir jika proses input tidak dibatalkan (tidak kena break)
+		// tampilkan hasil akhir jika proses input tidak dibatalkan 
 		if !batal {
 			// 3. Menghitung rata-rata nilai keseluruhan kelas
 			rataKelas := totalNilaiKelas / float64(jumlahSiswa)
 
 			// 4. Menampilkan Output Akhir
 			fmt.Println("\n==========================================")
-			fmt.Println("       HASIL KELULUSAN SELEKSI KELAS      ")
-			fmt.Println("==========================================")
+			fmt.Println("             HASIL SELEKSI KELAS            ")
+			fmt.Println("============================================")
 			fmt.Printf("Rata-rata Nilai Kelas : %.2f\n", rataKelas)
 			fmt.Printf("Nilai tertinggi       : %.2f (%s)\n\n", nilaiTertinggi, siswaTertinggi)
 
