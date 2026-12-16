@@ -1,11 +1,14 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"unicode"
 )
 
 func main() {
+	scanner := bufio.NewScanner(os.Stdin)
 	var ulang bool = true
 	var jawab string
 
@@ -30,9 +33,10 @@ func main() {
 		var validJumlah bool = false
 		for !validJumlah {
 			fmt.Print("Masukkan jumlah siswa: ")
-			fmt.Scan(&jumlahSiswa)
+			scanner.Scan()
+			_, err := fmt.Sscan(scanner.Text(), &jumlahSiswa)
 
-			if jumlahSiswa <= 0 {
+			if err != nil || jumlahSiswa <= 0 {
 				fmt.Println("Jumlah siswa harus lebih dari 0.")
 			} else {
 				validJumlah = true
@@ -46,18 +50,22 @@ func main() {
 			var validInput bool
 
 			fmt.Printf("\n--- Data Siswa ke-%d ---\n", i)
-			fmt.Print("Nama (1 kata): ")
-			fmt.Scan(&nama)
+			fmt.Print("Nama         : ")
+			scanner.Scan()
+			nama = scanner.Text()
 
-			// Validasi Nama: Harus huruf semua
+			// Validasi Nama: Mengizinkan huruf dan spasi, minimal 1 huruf
+			adaHuruf := false
 			for _, karakter := range nama {
-				if !unicode.IsLetter(karakter) {
+				if unicode.IsLetter(karakter) {
+					adaHuruf = true
+				} else if karakter != ' ' {
 					batal = true
 					break
 				}
 			}
-			if batal {
-				fmt.Println("[WARNING] Kesalahan input: Nama hanya boleh berisi huruf! Proses dihentikan.")
+			if batal || !adaHuruf {
+				fmt.Println("[WARNING] Kesalahan input: Nama hanya boleh berisi huruf dan spasi! Proses dihentikan.")
 				break
 			}
 
@@ -65,7 +73,12 @@ func main() {
 			validInput = false
 			for !validInput {
 				fmt.Print("Nilai Rapor  : ")
-				fmt.Scan(&nilaiRapor)
+				scanner.Scan()
+				if _, err := fmt.Sscan(scanner.Text(), &nilaiRapor); err != nil {
+					fmt.Println("Input harus berupa angka. Silakan masukkan ulang.")
+					continue
+				}
+
 				if nilaiRapor < 0 {
 					fmt.Println("[WARNING] Kesalahan input: Nilai rapor tidak boleh di bawah 0! Proses dihentikan.")
 					batal = true
@@ -84,7 +97,12 @@ func main() {
 			validInput = false
 			for !validInput {
 				fmt.Print("Skor IQ      : ")
-				fmt.Scan(&iq)
+				scanner.Scan()
+				if _, err := fmt.Sscan(scanner.Text(), &iq); err != nil {
+					fmt.Println("Input harus berupa angka. Silakan masukkan ulang.")
+					continue
+				}
+
 				if iq < 0 {
 					fmt.Println("[WARNING] Kesalahan input: Skor IQ tidak boleh di bawah 0! Proses dihentikan.")
 					batal = true
@@ -103,7 +121,12 @@ func main() {
 			validInput = false
 			for !validInput {
 				fmt.Print("Nilai Tes    : ")
-				fmt.Scan(&nilaiTes)
+				scanner.Scan()
+				if _, err := fmt.Sscan(scanner.Text(), &nilaiTes); err != nil {
+					fmt.Println("Input harus berupa angka. Silakan masukkan ulang.")
+					continue
+				}
+
 				if nilaiTes < 0 {
 					fmt.Println("[WARNING] Kesalahan input: Nilai tes tidak boleh di bawah 0! Proses dihentikan.")
 					batal = true
@@ -124,21 +147,35 @@ func main() {
 			// Akumulasi untuk rata-rata kelas
 			totalNilaiKelas += rataSiswa
 
-			// Mencatat siswa dengan rata-rata tertinggi
+			// Mencatat siswa dengan rata-rata tertinggi (termasuk jika nilai kembar)
 			if i == 1 || rataSiswa > nilaiTertinggi {
 				nilaiTertinggi = rataSiswa
 				siswaTertinggi = nama
+			} else if rataSiswa == nilaiTertinggi {
+				siswaTertinggi += ", " + nama
 			}
 
-			// Pembagian kriteria kelulusan (tanpa append & len)
+			// Pembagian kriteria kelulusan dengan pemisah koma
 			if rataSiswa >= 90 && iq >= 130 {
-				listAkselerasi += "   - " + nama + "\n"
+				if listAkselerasi == "" {
+					listAkselerasi = nama
+				} else {
+					listAkselerasi += ", " + nama
+				}
 				jmlAkselerasi++
 			} else if rataSiswa >= 80 && iq >= 115 {
-				listUnggul += "   - " + nama + "\n"
+				if listUnggul == "" {
+					listUnggul = nama
+				} else {
+					listUnggul += ", " + nama
+				}
 				jmlUnggul++
 			} else {
-				listReguler += "   - " + nama + "\n"
+				if listReguler == "" {
+					listReguler = nama
+				} else {
+					listReguler += ", " + nama
+				}
 				jmlReguler++
 			}
 		}
@@ -159,21 +196,21 @@ func main() {
 			if jmlAkselerasi == 0 {
 				fmt.Println("   (Tidak ada siswa)")
 			} else {
-				fmt.Print(listAkselerasi)
+				fmt.Printf("   %s\n", listAkselerasi)
 			}
 
 			fmt.Printf("\n2. Kriteria Unggul (%d siswa):\n", jmlUnggul)
 			if jmlUnggul == 0 {
 				fmt.Println("   (Tidak ada siswa)")
 			} else {
-				fmt.Print(listUnggul)
+				fmt.Printf("   %s\n", listUnggul)
 			}
 
 			fmt.Printf("\n3. Kriteria Reguler (%d siswa):\n", jmlReguler)
 			if jmlReguler == 0 {
 				fmt.Println("   (Tidak ada siswa)")
 			} else {
-				fmt.Print(listReguler)
+				fmt.Printf("   %s\n", listReguler)
 			}
 		}
 
@@ -181,7 +218,8 @@ func main() {
 		var validJawab bool = false
 		for !validJawab {
 			fmt.Print("\nHitung data kelas lagi? (y/n): ")
-			fmt.Scan(&jawab)
+			scanner.Scan()
+			jawab = scanner.Text()
 
 			if jawab == "y" || jawab == "Y" {
 				ulang = true
