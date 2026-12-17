@@ -194,7 +194,7 @@ Algoritma
             endif
         endif
 
-        // 5. Perulangan untuk mengulang program
+        // 5. perulangan untuk mengulang program
         validJawab <- false
         while not validJawab do
             output("Hitung data kelas lagi? (y/n): ")
