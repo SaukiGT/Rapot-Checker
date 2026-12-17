@@ -63,7 +63,7 @@ Algoritma
                 batal <- true
             endif
 
-            // Validasi nilai rapor
+            // validasi nilai rapor
             if not batal then
                 validInput <- false
                 while not validInput and not batal do
